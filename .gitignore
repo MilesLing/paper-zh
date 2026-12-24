@@ -1,0 +1,44 @@
+# This directory doubles as a private library. Only publish known project files.
+/*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/.paper-agent/
+!/docs/
+
+# Keep jobs, manuscript text, reader exports, font caches and backups local.
+/.paper-agent/*
+!/.paper-agent/agent.py
+!/.paper-agent/anchors.py
+!/.paper-agent/audit.py
+!/.paper-agent/build.py
+!/.paper-agent/composition.py
+!/.paper-agent/fonts.py
+!/.paper-agent/layout.py
+!/.paper-agent/portability.py
+!/.paper-agent/reader.html
+!/.paper-agent/reader.py
+!/.paper-agent/requirements.txt
+!/.paper-agent/test_agent.py
+!/.paper-agent/verify.py
+!/.paper-agent/wordbreaks.py
+!/.paper-agent/NotoSansSC.ttf
+!/.paper-agent/NotoSerifSC.ttf
+!/.paper-agent/OFL.txt
+!/.paper-agent/OFL-Serif.txt
+!/.paper-agent/skills/
+/.paper-agent/skills/*
+!/.paper-agent/skills/paper-zh/
+/.paper-agent/skills/paper-zh/*
+!/.paper-agent/skills/paper-zh/SKILL.md
+!/.paper-agent/skills/paper-zh/agents/
+/.paper-agent/skills/paper-zh/agents/*
+!/.paper-agent/skills/paper-zh/agents/openai.yaml
+
+# Only the public documentation screenshots are tracked.
+/docs/*
+!/docs/images/
+/docs/images/*
+!/docs/images/figure.png
+!/docs/images/abstract.png
+!/docs/images/reader.png
