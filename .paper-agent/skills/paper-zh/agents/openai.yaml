@@ -1,0 +1,4 @@
+interface:
+  display_name: "文献阅读"
+  short_description: "将学术论文翻译成中文 PDF，保留原图和原版式并按题名归档"
+  default_prompt: "用 $paper-zh 翻译并归档这篇论文，保留原图，另生成中英对照阅读页。"
