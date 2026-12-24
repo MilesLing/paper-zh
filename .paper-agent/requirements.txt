@@ -1,0 +1,4 @@
+pymupdf==2.2
+pikepdf==10.18.4
+fonttools==4.63.0
+numpy==2.5.5

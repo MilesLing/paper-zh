@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>中英对照阅读</title>
+<style>
+:root{--ink:#172f36;--sub:#53666b;--accent:#12685f;--edge:#d0d9d6;--page:#eff3f1;--paper:#fff;--tint:#e2f1ec;--warm:#ffe499;}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",Arial,sans-serif;background:var(--page);font-size:15px}
+header,nav{background:var(--paper)}
+header{border-top:4px solid var(--accent)}
+main, .frame{width:min(94vw,1510px);margin:0 auto}
+header .frame{padding:22px 0 20px;display:flex;gap:20px;align-items:center;justify-content:space-between}
+.eyebrow,.metaline,.note,footer,small{font-size:13px;color:var(--sub);line-height:1.55}
+.eyebrow{font-weight:600;letter-spacing:.6px;color:var(--accent)}
+h1{font-size:clamp(22px,2.2vw,32px);line-height:1.42;margin:5px 0 2px;letter-spacing:.1px;font-family:"Songti SC","STSong",serif}
+#english{font:16px/1.45 Georgia,"Times New Roman",serif;color:var(--sub)}
+a{color:var(--accent);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+#open{display:flex;gap:17px;align-items:center;flex-shrink:0;font-size:14px}
+nav{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--edge);border-top:1px solid #ebefee}
+nav .frame,.group,.ctrl,.modes{display:flex;align-items:center;gap:8px}
+nav .frame{padding:12px 0;justify-content:space-between;flex-wrap:wrap;gap:12px}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:7px;background:white;padding:0 13px;height:38px;cursor:pointer;line-height:1.35}
+button{font-weight:500}button:hover:not(:disabled),select:hover{background:var(--tint)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d5a646;outline-offset:2px}
+.ctrl button{padding:0;width:38px;font:23px/1 Georgia,serif}
+select{min-width:114px;text-align:center;font-variant-numeric:tabular-nums}
+.modes{gap:2px;background:var(--page);border-radius:8px;padding:3px}
+.modes button{border:0;background:transparent;height:34px;padding:0 17px;color:var(--sub)}
+.modes button[aria-pressed=true]{background:var(--accent);color:white}
+.group{position:relative;flex-basis:262px}
+.group svg{position:absolute;left:12px;width:17px;pointer-events:none}
+input{cursor:text;min-width:0;width:100%;padding-left:38px}
+main{padding-bottom:12px}
+.info{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:15px 0 12px;min-height:54px}
+.info span:last-child{text-align:right}#summary{font-weight:600;color:var(--ink)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+figure{margin:0;min-width:0}
+figcaption{display:flex;align-items:center;justify-content:space-between;font-weight:600;padding:12px 18px;background:#fff;border-bottom:1px solid #e3e7e5}
+figcaption b{color:var(--accent);font-weight:600}
+figure,.sheets,.empty{box-shadow:0 1px 5px #1e37370d;background:white;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+img{display:block;width:100%;height:auto}
+.pagebtn{width:100%;height:auto;padding:0;display:block;background:white;border:0;cursor:zoom-in}
+.pagebtn:focus-visible{outline-offset:-3px}
+.sheets{margin:0 auto 16px}
+.pairhdr,.section{background:#f9fbfa;color:var(--accent);font-size:14px;font-weight:600;line-height:1.6}
+.section{display:flex;align-items:center;justify-content:space-between;padding:11px 20px;border-bottom:1px solid var(--edge)}
+.section button{height:30px;font-size:13px}
+.row,.pairhdr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.row>div,.pairhdr>div{padding:15px 22px;overflow-wrap:anywhere;white-space:pre-line}
+.row+.row,.row{border-top:1px solid #e2e9e6}
+.row:hover{background:#f8fbfa}
+.row .en{font:18px/1.62 "Times New Roman",Georgia,serif}
+.row .cn{font:17px/1.86 "Times New Roman","Songti SC","Noto Serif SC","STSong",serif;border-left:1px solid #e2e9e6}
+.row.para .cn,.row.brief .cn,.row.summary .cn{text-align:justify;text-align-last:start;line-break:strict}
+.row.head>div,.row.title>div,.row.label>div{font:600 16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;color:var(--accent)}
+.row.title>div{font-size:19px}
+.row.cell .cn,.row.cap .cn,.row.list .cn,.row.highlight .cn{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif}
+.row.cell>div,.row.cap>div{font-size:15px;line-height:1.6;padding:10px 22px}
+.row mark{color:inherit;background:var(--warm);padding:0 .04em}
+sup,sub{font-size:.73em;line-height:0}
+sup.ref{color:var(--accent)}
+.empty{padding:46px 22px;text-align:center;color:var(--sub)}
+.overlay{max-width:930px;margin:0 auto}
+.stack{position:relative;background:#fff;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.stack #mask{position:absolute;inset:0}
+#rule{height:100%;width:2px;background:var(--accent);position:absolute;top:0;box-shadow:0 0 0 1px #fff9}
+#rule::after{content:"↔";position:absolute;top:36%;left:1px;translate:-50% -50%;background:var(--accent);color:white;font:18px/32px system-ui;text-align:center;width:32px;height:32px;border:1px solid white;border-radius:50%}
+.slider{width:50%;margin:0;height:24px;accent-color:var(--accent);padding:0}
+dialog{background:var(--page);width:min(98vw,1460px);border:0;max-height:96vh;padding:0;border-radius:9px}
+dialog::backdrop{background:#152528b8}
+.dialbar{background:#fff;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;padding:8px 16px;border-bottom:1px solid var(--edge);z-index:1}
+.dialbar button{height:34px}
+#detail{overflow:auto;max-height:calc(96vh - 52px);overscroll-behavior:contain}
+#detail img{width:max(100%,960px)}
+footer{padding:6px 0 32px;margin:0 auto;width:min(94vw,1510px)}
+[hidden]{display:none!important}
+@media(max-width:920px){
+ nav .frame{gap:8px}.group{flex-basis:100%}header .frame{flex-wrap:wrap;gap:10px;padding:14px 0}
+ .modes button{padding:0 10px}.row>div,.pairhdr>div{padding:12px 15px}
+}
+@media(max-width:690px){
+ main,.frame,footer{width:94vw}
+ .pair,.row{grid-template-columns:1fr}.pairhdr{display:none}
+ .group{order:3}.modes{order:1;justify-content:center;width:100%}.ctrl{order:2}
+ .modes button{flex:1;font-size:14px}
+ .ctrl button{width:31px;height:34px}.ctrl{gap:4px}.ctrl select{min-width:91px;padding:0 4px;height:34px}
+ .group{flex:1;min-width:120px}.group input{font-size:14px;padding:0 4px 0 26px;height:34px}.group svg{left:6px}
+ nav .frame{padding:7px 0}
+ .row .cn{border-left:0;padding-top:0}.row .en{font-size:16px;color:#526467}
+ .row+.row{border-top:1px solid var(--edge)}
+ .info span:last-child{display:none}.info{min-height:42px;padding:10px 0}
+ .eyebrow,.note{font-size:12px}#english{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="frame"><div><div id="meta" class="eyebrow"></div><h1 id="title"></h1><div lang="en" id="english"></div></div>
+<div id="open"><a id="orig" target="_blank" rel="noopener">原文 PDF ↗</a><a id="zh" target="_blank" rel="noopener">中文 PDF ↗</a></div></div></header>
+<nav aria-label="阅读工具"><div class="frame">
+<div class="ctrl"><button id="prev" title="上一页" aria-label="上一页">‹</button><select id="num" aria-label="PDF 页码"></select><button id="next" title="下一页" aria-label="下一页">›</button></div>
+<div class="modes"><button data-mode="pair" aria-pressed="true">并排看原页</button><button data-mode="over" aria-pressed="false">滑动对照</button><button data-mode="text" aria-pressed="false">逐段读译文</button></div>
+<label class="group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="find" aria-label="搜索中英段落" placeholder="搜索中英段落" autocomplete="off"></label>
+</div></nav>
+<main>
+<div class="info note"><span id="summary" aria-live="polite"></span><button id="revisit" hidden>返回搜索结果</button><span id="tip"></span></div>
+<section id="pair" class="pair">
+<figure><figcaption>原文 <small>点击页面放大</small></figcaption><button class="pagebtn" data-side="a" aria-label="放大原文"><img id="left" alt="原文页"></button></figure>
+<figure><figcaption><b>中文译本</b><small>点击页面放大</small></figcaption><button class="pagebtn" data-side="b" aria-label="放大中文译本"><img id="right" alt="中文译本页"></button></figure>
+</section>
+<figure class="overlay" id="over" hidden><figcaption><span>原文</span><input id="ratio" type="range" class="slider" min="0" max="100" value="50" aria-label="原文显示比例"><b>中文译本</b></figcaption><div class="stack" id="stack"><img id="back" alt="译本底图" draggable="false"><img id="mask" alt="原文对照" draggable="false"><div id="rule"></div></div></figure>
+<section id="text" hidden></section>
+</main>
+<footer id="foot"></footer>
+<dialog id="big"><div class="dialbar"><b id="dlglabel"></b><button id="close">关闭　×</button></div><div id="detail"><img alt="页面放大图" id="enlarge"></div></dialog>
+<script id="paper" type="application/json">%%PAPER%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const paper=JSON.parse($("paper").textContent),pages=paper.pages;
+$("paper").remove();
+let current=1,mode="pair";
+const imageSource=t=>"data:image/jpeg;base64,"+t;
+const node=(tag,c,t)=>{const element=document.createElement(tag);if(c)element.className=c;if(t!==undefined)element.textContent=t;return element};
+$("meta").textContent=[paper.journal,paper.year,"中英对照阅读"].join("　/　");
+$("title").textContent=paper.title;$("english").textContent=paper.enTitle;
+document.title=paper.title+" · 对照阅读";
+pages.forEach((p,i)=>$("num").add(new Option("第 "+(i+1)+" / "+pages.length+" 页",i+1)));
+$("foot").textContent="页码按 PDF 文件计。检索覆盖 "+paper.count+" 个翻译区块。图内标注保留原文，图题和图注可在对照段落中查看。图表细节、公式及跨栏续句以原文 PDF 为准。";
+let recentQuery="";
+const modes=Array.from(document.querySelectorAll("[data-mode]"));
+function highlight(el,src,q){
+  if(!q){el.append(document.createTextNode(src));return}
+  let start=0,pos;const raw=src.toLowerCase();
+  while((pos=raw.indexOf(q,start))>=0){
+    el.append(document.createTextNode(src.slice(start,pos)),node("mark","",src.slice(pos,pos+q.length)));
+    start=pos+q.length;
+  }
+  el.append(document.createTextNode(src.slice(start)));
+}
+function formatRuns(el,str,plain,q){
+  let pos=0;
+  for(const m of str.matchAll(/([\ue001\ue002\ue004\ue005])([^\ue003]+)\ue003/g)){
+    highlight(el,str.slice(pos,m.index),q);const span=node(m[1]==="\ue004"?"i":m[1]==="\ue002"?"sub":"sup",m[1]==="\ue005"?"ref":"");
+    highlight(span,m[2],q);el.append(span);pos=m.index+m[0].length;
+  }
+  highlight(el,str.slice(pos),q);
+  if(q&&!el.querySelector("mark")&&plain.toLowerCase().includes(q)){el.replaceChildren();highlight(el,plain,q)}
+}
+function formatCN(el,str,q){
+  str=str.replace(/([a-zA-Z0-9])\|(?=[\u4e00-\u9fff])/g,"$1 ").replace(/([\u4e00-\u9fff])\|(?=[a-zA-Z0-9])/g,"$1 ");
+  if(paper.cellpress)str=str.replace(/(?<!\/DC2)(?<=DC2)(pre-hm|hm)/g,"_{$1}").replace(/\[([0-9,–]+)\]/g,"@{$1}");
+  str=str.replaceAll("⁺","^{+}").replaceAll("⁻","^{−}").replaceAll("|","");
+  let pos=0;
+  for(const m of str.matchAll(/([@^_])\{([^}]+)\}/g)){
+    highlight(el,str.slice(pos,m.index),q);const span=node(m[1]==="_"?"sub":"sup",m[1]==="@"?"ref":"");
+    highlight(span,m[2],q);el.append(span);pos=m.index+m[0].length;
+  }
+  highlight(el,str.slice(pos),q);
+}
+function pageLabel(i){return "PDF 第 "+i+" 页"}
+function texts(query){
+  const root=$("text");root.replaceChildren();
+  let count=0,ps=0;
+  pages.forEach((p,i)=>{
+    if(!query&&current!==i+1)return;
+    const rows=p.rows.filter(r=>!query||r[0].toLowerCase().includes(query)||r[2].toLowerCase().includes(query));
+    if(!rows.length)return;
+    ps++;count+=rows.length;
+    const group=node("article","sheets");
+    if(query){
+      const section=node("div","section",pageLabel(i+1)+"　·　"+rows.length+" 处");
+      const jump=node("button","","查看原页");
+      jump.addEventListener("click",()=>{recentQuery=$("find").value;mode="pair";jumpTo(i+1)});
+      section.append(jump);group.append(section);
+    }
+    const labels=node("div","pairhdr");
+    labels.append(node("div","","原文"),node("div","","中文译文"));group.append(labels);
+    for(const [en,zh,plain,style,markup,zhMarkup] of rows){
+      const row=node("div","row "+style),a=node("div","en"),b=node("div","cn");
+      a.lang="en";formatRuns(a,markup,en,query);
+      if (zhMarkup)formatRuns(b,zhMarkup,plain,query);else formatCN(b,zh,query);
+      if(query&&!b.querySelector("mark")&&plain.toLowerCase().includes(query)){
+        b.replaceChildren();highlight(b,plain,query);
+      }
+      row.append(a,b);group.append(row);
+    }
+    root.append(group);
+  });
+  if(!count)root.append(node("div","empty",query?"未找到匹配段落，试试更短的关键词。":"此页原样保留，可切换到并排视图查看。"));
+  $("summary").textContent=query?count+" 个匹配区块　·　"+ps+" 页":pageLabel(current)+"　·　"+count+" 个翻译区块";
+  $("tip").textContent=query?"清空搜索框返回当前页":"原文按版面区块提取，少量断词、空格和上下标以原页为准。";
+}
+function slider(v){
+  v=Math.max(0,Math.min(100,v));$("ratio").value=v;
+  $("mask").style.clipPath="inset(0 "+(100-v)+"% 0 0)";
+  $("rule").style.left="calc("+v+"% - 1px)";
+}
+function show(){
+  const p=pages[current-1],query=$("find").value.trim().toLowerCase();
+  $("revisit").hidden=!recentQuery || !!query;
+  $("num").value=String(current);
+  $("prev").disabled=current===1;$("next").disabled=current===pages.length;
+  $("orig").href=paper.orig+"#page="+current;$("zh").href=paper.zh+"#page="+current;
+  for(const b of modes){
+    const on=mode===b.dataset.mode;
+    b.setAttribute("aria-pressed",String(on));$(b.dataset.mode).hidden=!on;
+  }
+  if(mode==="text"){texts(query);return}
+  if(mode==="pair"){
+    $("left").src=imageSource(p.a);$("right").src=imageSource(p.b);
+    $("tip").textContent="使用 ← → 键翻页，点击任一页查看放大图。";
+  } else {
+    $("back").src=imageSource(p.b);$("mask").src=imageSource(p.a);
+    slider(Number($("ratio").value));$("tip").textContent="在页面上左右拖动，对照同一位置的原文和译文。";
+  }
+  $("summary").textContent=pageLabel(current)+"　·　"+(p.rows.length?p.rows.length+" 个翻译区块":"原样保留");
+}
+function jumpTo(n){
+  current=Math.max(1,Math.min(n,pages.length));$("find").value="";
+  show();window.scrollTo(0,0);
+}
+$("next").onclick=()=>jumpTo(current+1);$("prev").onclick=()=>jumpTo(current-1);
+$("num").onchange=e=>jumpTo(Number(e.target.value));
+modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;jumpTo(current)});
+$("revisit").onclick=()=>{$("find").value=recentQuery;$("find").dispatchEvent(new Event("input"))};
+$("find").oninput=()=>{recentQuery="";mode="text";show();window.scrollTo(0,0)};
+$("ratio").oninput=e=>slider(Number(e.target.value));
+const stack=$("stack");
+function slide(e){const box=stack.getBoundingClientRect();slider(100*(e.clientX-box.left)/box.width)}
+stack.onpointerdown=e=>{stack.setPointerCapture(e.pointerId);slide(e)};
+stack.onpointermove=e=>{if(stack.hasPointerCapture(e.pointerId))slide(e)};
+document.querySelectorAll("[data-side]").forEach(b=>b.onclick=()=>{
+  $("dlglabel").textContent=pageLabel(current)+" · "+(b.dataset.side==="a"?"原文":"中文译本");
+  $("enlarge").src=imageSource(pages[current-1][b.dataset.side]);
+  $("big").showModal();$("detail").scrollTo(0,0);
+});
+$("close").onclick=()=>$("big").close();
+$("big").onclick=e=>{if(e.target===$("big"))$("big").close()};
+document.addEventListener("keydown",e=>{
+  if($("big").open||e.ctrlKey||e.metaKey||e.altKey||["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();jumpTo(current+(e.key==="ArrowRight"?1:-1))}
+  if(e.key==="/"){e.preventDefault();$("find").focus()}
+});
+show();
+</script>
+</body></html>
